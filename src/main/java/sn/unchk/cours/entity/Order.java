@@ -15,6 +15,7 @@ public class Order {
 
     private LocalDate date;
     private  double totalPrice;
+    private int quantity;
 
 
     @ManyToOne
@@ -38,6 +39,14 @@ public class Order {
     }
     public void setDate(LocalDate date) {
         this.date = date;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     public double getTotalPrice() {

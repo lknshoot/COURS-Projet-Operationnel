@@ -49,6 +49,8 @@ public class OrderService {
         order.setClient(client);
 
         double total = 0;
+        //nombre total d'article de la commande
+        int totalQuantity = 0;
         for (OrderLineRequest l : req.lines()) {
             Product p = productRepo.findById(l.productId())
                     .orElseThrow(() -> new RuntimeException("Produit introuvable : " + l.productId()));
@@ -61,8 +63,10 @@ public class OrderService {
             order.getDetails().add(d);
 
             total += p.getPrice() * l.quantite();
+            totalQuantity += l.quantite();
         }
         order.setTotalPrice(total);
+        order.setQuantity(totalQuantity);
         return orderRepo.save(order);
     }
 
