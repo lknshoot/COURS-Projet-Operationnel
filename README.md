@@ -4,7 +4,7 @@ API REST développée avec Spring Boot, JPA/Hibernate et MySQL.
 Entités : Client; Orders, Product, OrderDetails.
 
 ## Prérequis
-- Java
+- Java 21
 - MySQL / MariaDB demarré (XAMPP, WAMP...)
 
 ## Lancer le projet 
